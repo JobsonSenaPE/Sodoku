@@ -1,15 +1,44 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-<meta charset="UTF-8">
-<title>Sudoku</title>
-<link rel="stylesheet" href="style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Jogo Sudoku web com Spring Boot, geração por backtracking e solução única.">
+    <title>Sudoku Spring</title>
+    <link rel="stylesheet" href="/css/style.css">
 </head>
 <body>
-<h1>Jogo de Sudoku</h1>
-<p id="status">Status: Inicial</p>
-<div id="board"></div>
-<button onclick="novoJogo()">Novo Jogo</button>
-<script src="script.js"></script>
+<main class="page">
+    <header class="hero">
+        <p class="eyebrow">Java 17 • Spring Boot • Backtracking</p>
+        <h1>Sudoku</h1>
+        <p>Complete cada linha, coluna e quadrante 3×3 com os números de 1 a 9, sem repetir.</p>
+    </header>
+
+    <section class="game-card" aria-labelledby="game-title">
+        <h2 id="game-title" class="visually-hidden">Tabuleiro de Sudoku</h2>
+
+        <div class="controls">
+            <label for="difficulty">Dificuldade</label>
+            <select id="difficulty" name="difficulty">
+                <option value="EASY" selected>Fácil</option>
+                <option value="MEDIUM">Médio</option>
+                <option value="HARD">Difícil</option>
+            </select>
+            <button id="new-game" type="button">Novo jogo</button>
+            <button id="check" type="button">Verificar</button>
+            <button id="clear" type="button" class="secondary">Limpar respostas</button>
+            <button id="restart" type="button" class="secondary">Reiniciar</button>
+        </div>
+
+        <p id="status" class="status" role="status" aria-live="polite">Carregando um novo jogo…</p>
+
+        <div id="board" class="board" role="grid" aria-label="Tabuleiro de Sudoku com 9 linhas e 9 colunas"></div>
+
+        <p class="hint">Dica: use Tab para navegar entre as células e as setas do teclado para se mover no tabuleiro.</p>
+    </section>
+</main>
+
+<script type="module" src="/js/app.js"></script>
 </body>
 </html>
